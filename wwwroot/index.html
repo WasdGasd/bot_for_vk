@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Admin — VK Bot</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>VK Bot — Админ панель</h1>
+    <nav>
+      <button data-view="logs" class="active">Логи</button>
+      <button data-view="commands">Команды</button>
+      <button data-view="stats">Статистика</button>
+    </nav>
+  </header>
+
+  <main id="app">
+    <section id="view-logs" class="view">
+      <h2>Последние логи</h2>
+      <div id="logs-container">Загрузка...</div>
+      <button id="refresh-logs">Обновить</button>
+    </section>
+
+    <section id="view-commands" class="view hidden">
+      <h2>Команды</h2>
+      <div id="commands-container">Загрузка...</div>
+      <h3>Добавить / Обновить команду</h3>
+      <form id="command-form">
+        <input type="hidden" id="cmd-id" />
+        <div>
+          <label>Trigger: <input id="cmd-trigger" required /></label>
+        </div>
+        <div>
+          <label>Response: <input id="cmd-response" required /></label>
+        </div>
+        <button type="submit">Сохранить</button>
+        <button type="button" id="cmd-reset">Сбросить</button>
+      </form>
+    </section>
+
+    <section id="view-stats" class="view hidden">
+      <h2>Статистика</h2>
+      <div id="stats-container">Загрузка...</div>
+      <button id="refresh-stats">Обновить</button>
+    </section>
+  </main>
+
+  <footer>
+    <small>Admin UI — простая панель для управления</small>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
